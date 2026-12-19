@@ -1,18 +1,25 @@
-# Research illustration prompts
+# Research illustrations
 
-Generated with the built-in imagegen tool. Conceptual illustrations for a personal academic homepage; not experimental results or measured data.
+The three 1536 × 1024 illustrations were made with the built-in imagegen tool for the English and Chinese homepages. They depict concepts and contain no experimental results.
+
+## Art direction
+
+Use the original blue-on-white research illustrations as references. Reduce each to a single visual idea. Render it as finely bevelled optical glass, with soft daylight, crisp contours and a faint floating shadow on pearl white. Use powder blue (#B7D4E6), translucent sea glass (#C5E4E2) and fine muted blue edges (#6997B9). Reserve champagne gold for the observations. Keep clear space around the subject so it reads on a 300-pixel card. Omit text, numbers, axes, decorative particles, arrows and logos.
 
 ## Quantized observations
 
-Use case: stylized-concept. Asset type: a conceptual research illustration for a personal academic homepage, NOT a paper figure or experiment result. Create one polished wide landscape image, 3:2 aspect ratio. Visual language: restrained high-tech scientific editorial illustration, luminous cobalt blue and cyan, a small amount of warm amber, soft off-white background matching a clean academic website, translucent layered planes, precise fine lines, subtle depth, generous negative space. Center the main motif in the middle 75% so it reads at a small card size. No text, no letters, no numerals, no equations, no logos, no watermark, no decorative UI chrome. No dark sci-fi city, robots, human brains, or clutter.
-Primary subject: learning dynamical systems from quantized noisy observations. Show a smooth blue continuous signal passing through a small translucent threshold/sampling gate and becoming an orderly two-level cyan pulse sequence. A few discrete observation dots connect to a compact recursive feedback loop of geometric nodes. The viewer should perceive continuous-to-binary measurement and recursive inference, with no numerical axes and no performance claims. Clean left-to-right visual rhythm.
+`quantized-observations.png`
+
+Keep the delicate parallel flowing filaments in the left wave, one small gold transition point in the middle and precisely two square pulses on the right. Make their outline a clear muted cornflower blue in the new pale palette, glinting with light on soft transparent edges.
 
 ## Weak-target perception
 
-Use case: stylized-concept. Asset type: a conceptual research illustration for a personal academic homepage, NOT a paper figure or experiment result. Create one polished wide landscape image, 3:2 aspect ratio. Visual language: restrained high-tech scientific editorial illustration, luminous cobalt blue and cyan, a small amount of warm amber, soft off-white background matching a clean academic website, translucent layered planes, precise fine lines, subtle depth, generous negative space. Center the main motif in the middle 75% so it reads at a small card size. No text, no letters, no numerals, no equations, no logos, no watermark, no decorative UI chrome. No dark sci-fi city, robots, human brains, or clutter.
-Primary subject: infrared weak moving-target detection under clutter. Show three slightly offset translucent rectangular sensor frames in perspective, each carrying a faint abstract grayscale-blue mottled background. A single tiny warm amber point shifts subtly across the sequence, with a delicate dotted motion trail and a restrained thin cyan localization ring. A clean extracted point layer floats above the frames, suggesting separation of weak signal from complex background. It must read as an abstract sensing illustration, not a real captured infrared image, and must not depict weapons or missiles.
+`weak-target-perception.png`
+
+Keep all three glass sensor frames and their fine bevels, the extremely soft cloud texture inside them, and the exact gently rising dotted path joining the three points. The path should stay legible at thumbnail size against the soft pastel glass.
 
 ## Model–data collaboration
 
-Use case: stylized-concept. Asset type: a conceptual research illustration for a personal academic homepage, NOT a paper figure or experiment result. Create one polished wide landscape image, 3:2 aspect ratio. Visual language: restrained high-tech scientific editorial illustration, luminous cobalt blue and cyan, a small amount of warm amber, soft off-white background matching a clean academic website, translucent layered planes, precise fine lines, subtle depth, generous negative space. Center the main motif in the middle 75% so it reads at a small card size. No text, no letters, no numerals, no equations, no logos, no watermark, no decorative UI chrome. No dark sci-fi city, robots, human brains, or clutter.
-Primary subject: structured models and data working together. Show two complementary streams: on the left an elegant geometric low-rank matrix plane with a few sparse luminous points, on the right a curved point cloud with a small network of nodes. Both streams converge into a central translucent optimization-like geometric prism, then emerge as a single coherent smooth blue manifold. Make the shared central structure prominent. This is an abstract conceptual illustration of combining mathematical priors and data, without depicting a specific invented algorithm or measured results.
+`model-data-collaboration.png`
+
+Keep exactly one single gridded mathematical surface and all five tiny golden data points. Keep all grid lines delicate, continuous and legible on a fine translucent, powder-blue glass surface. Keep the reflections beneath the markers subtle.

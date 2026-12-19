@@ -1,0 +1,39 @@
+{% assign person = site.author %}
+{% assign home = site.data.home[page.lang] %}
+{% assign profile = home.profile %}
+{% assign home_url = '/' | relative_url %}
+{% if page.lang == 'zh' %}{% assign home_url = '/zh/' | relative_url %}{% endif %}
+<div class="profile-card" itemscope itemtype="https://schema.org/Person">
+  <img class="profile-portrait" src="{{ person.avatar | prepend: '/images/' | relative_url }}" alt="{{ profile.name | escape }}" itemprop="image" width="270" height="270" loading="eager" fetchpriority="high" decoding="async">
+  <div class="profile-identity">
+    <h2 class="profile-name" itemprop="name">{{ profile.name }} <span itemprop="alternateName">{{ profile.name_alt }}</span></h2>
+    <p class="profile-role" itemprop="jobTitle">{{ profile.role }}</p>
+    <p class="profile-affiliation"><a href="{{ person.employer_site }}" itemprop="affiliation">{{ profile.employer | default: person.employer }}</a></p>
+  </div>
+
+  <div class="profile-shortcuts" role="group" aria-label="{{ profile.labels.find_me }}">
+    <a href="mailto:{{ person.email }}" aria-label="{{ profile.labels.email }}" title="{{ person.email }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+    </a>
+    <a href="https://www.openstreetmap.org/search?query={{ person.location | url_encode }}" aria-label="{{ profile.location | default: person.location }}" title="{{ profile.location | default: person.location }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+    </a>
+    <a href="{{ home_url }}#education" aria-label="{{ home.education.title }}" title="{{ home.education.title }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1.5 8.5 10.5-5 10.5 5-10.5 5zM6 11v5.3c3.5 3 8.5 3 12 0V11M22 9v6"/></svg>
+    </a>
+    <a href="{{ home_url }}#publications" aria-label="{{ home.publications.title }}" title="{{ home.publications.title }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4.5c4-1 7-.5 10 1.5 3-2 6-2.5 10-1.5V19c-4-1-7-.5-10 1.5C9 18.5 6 18 2 19zM12 6v14"/></svg>
+    </a>
+    {% if person.cv and person.cv != "" %}
+    <a href="{{ person.cv }}" aria-label="{{ profile.labels.cv | default: 'CV' }}" title="{{ profile.labels.cv | default: 'CV' }}">CV</a>
+    {% endif %}
+    <a href="https://github.com/{{ person.github }}" aria-label="GitHub" title="GitHub" itemprop="sameAs"><i class="fab fa-github" aria-hidden="true"></i></a>
+  </div>
+
+  <div class="profile-topics">
+    <h3><a href="{{ home_url }}#research">{{ profile.interests_title }}</a></h3>
+    <ul>
+      {% for topic in profile.interests %}<li>{{ topic }}</li>{% endfor %}
+    </ul>
+  </div>
+</div>

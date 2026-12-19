@@ -2,6 +2,19 @@
   "profile": {
     "name": "Wenbin Wang",
     "name_alt": "王文斌",
+    "role": "PhD Student",
+    "employer": "Academy of Mathematics and Systems Science, Chinese Academy of Sciences",
+    "labels": {
+      "find_me": "Profile links",
+      "email": "Email"
+    },
+    "interests_title": "Research Interests",
+    "interests": [
+      "Statistical estimation",
+      "System identification",
+      "Optimization",
+      "Intelligent perception"
+    ],
     "bio": "Mathematics for reliable intelligent systems."
   },
   "hero": {
@@ -35,21 +48,21 @@
         "title": "Learning from quantized observations",
         "text": "Online estimation of system order and parameters from binary-valued, noisy measurements; recursive methods and consistency analysis.",
         "image": "/images/research/quantized-observations.png",
-        "image_alt": "Conceptual illustration of continuous signals, binary measurements, and recursive inference."
+        "image_alt": "A continuous signal becomes a two-level square wave at a gold sampling point."
       },
       {
         "label": "02 / INTELLIGENT PERCEPTION",
         "title": "Seeing weak signals in complex scenes",
         "text": "Infrared small moving-target detection under low SNR and dynamic backgrounds, using motion priors and sparse–low-rank models.",
         "image": "/images/research/weak-target-perception.png",
-        "image_alt": "Conceptual illustration of a weak moving point separated from a sequence of cluttered sensor frames."
+        "image_alt": "A dotted path traces the motion of a faint gold point across three successive frames."
       },
       {
         "label": "03 / MATHEMATICAL METHODS",
         "title": "Connecting models and data",
         "text": "Structured statistical inference and optimization that combine prior knowledge with data-adaptive components for reliable intelligent systems.",
         "image": "/images/research/model-data-collaboration.png",
-        "image_alt": "Conceptual illustration of mathematical structure and observed data merging into a coherent representation."
+        "image_alt": "Five gold data points lie on a pale blue mesh representing a mathematical model."
       }
     ]
   },

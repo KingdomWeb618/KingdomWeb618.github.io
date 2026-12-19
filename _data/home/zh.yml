@@ -2,11 +2,19 @@
   "profile": {
     "name": "王文斌",
     "name_alt": "Wenbin Wang",
+    "role": "博士研究生",
+    "interests_title": "研究兴趣",
+    "interests": [
+      "统计估计",
+      "系统辨识",
+      "优化方法",
+      "智能感知"
+    ],
     "bio": "用数学理解问题，构建可靠的智能系统。",
     "location": "中国 · 北京",
     "employer": "中国科学院数学与系统科学研究院",
     "labels": {
-      "find_me": "联系方式",
+      "find_me": "个人链接",
       "email": "邮箱",
       "github": "GitHub",
       "cv": "英文简历"
@@ -43,21 +51,21 @@
         "title": "量化观测下的在线学习",
         "text": "研究二值、含噪观测下的系统阶次与参数估计，设计递推算法，并分析其一致性与适用条件。",
         "image": "/images/research/quantized-observations.png",
-        "image_alt": "连续信号、二值观测与递推推断的概念示意图。"
+        "image_alt": "连续波形经过金色采样点后，变为只有高、低两个电平的方波。"
       },
       {
         "label": "02 / 智能感知",
         "title": "复杂场景中的弱信号恢复",
         "text": "面向低信噪比和动态背景下的红外弱小运动目标检测，结合运动先验与低秩—稀疏建模。",
         "image": "/images/research/weak-target-perception.png",
-        "image_alt": "从多帧复杂背景中提取弱小运动点目标的概念示意图。"
+        "image_alt": "三帧观测中的金色光点沿虚线描出目标的运动轨迹。"
       },
       {
         "label": "03 / 数学方法",
         "title": "模型与数据协同",
         "text": "结合结构先验、统计推断、优化与数据自适应方法，探索可靠、可解释的智能系统算法。",
         "image": "/images/research/model-data-collaboration.png",
-        "image_alt": "数学结构与观测数据融合形成统一表示的概念示意图。"
+        "image_alt": "五个金色观测点分布在表示数学模型的浅蓝色网格曲面上。"
       }
     ]
   },
