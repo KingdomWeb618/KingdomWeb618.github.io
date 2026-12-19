@@ -131,17 +131,23 @@ body.home-page::before {
   box-shadow: 0 0 0 4px var(--surface-raised), 0 0 0 5px var(--tiffany);
 }
 .home-page .profile-name {
-  margin: 21px 0 0;
+  margin: 18px 0 0;
   color: var(--ink-strong);
   font: 700 clamp(24px, 2vw, 27px)/1.25 var(--heading-font);
   text-wrap: balance;
 }
 .home-page .profile-name span {
+  display: block;
+  margin-top: 3px;
   font-size: .7em;
+  line-height: 1.23;
   color: var(--ink-muted);
   font-weight: 500;
   white-space: nowrap;
 }
+.home-page .profile-name:lang(zh) { letter-spacing: .06em; }
+.home-page .profile-name:lang(zh) span { letter-spacing: 0; }
+.home-page .profile-name:lang(en) span { letter-spacing: .09em; }
 .home-page .profile-role {
   margin: 7px 0 0;
   font: 600 17px/1.4 var(--body-font);
@@ -316,6 +322,14 @@ body.home-page::before {
 .home-page .profile-topics:lang(zh) li { display: flex; align-items: center; gap: 7px; line-height: 1.6; }
 .home-page .profile-topics svg { width: 18px; height: 18px; color: var(--accent); }
 .home-page .profile-topics circle, .home-page .skill-group circle { fill: var(--surface-soft); }
+/* Disable the base theme's floated columns before switching to the profile grid. */
+.home-page #main > .sidebar, .home-page #main > .archive {
+  float: none;
+  width: auto;
+  min-width: 0;
+  margin-inline: 0;
+  padding-left: 0;
+}
 @media (min-width:1024px) {
   .home-page #main {
     display: grid;
@@ -325,19 +339,13 @@ body.home-page::before {
     max-width: 1280px;
   }
   .home-page #main::after { display: none; }
-  .home-page #main > .sidebar, .home-page #main > .archive {
-    float: none;
-    width: auto;
-    min-width: 0;
-    margin: 0;
-    padding-left: 0;
-  }
+  .home-page #main > .sidebar, .home-page #main > .archive { margin-bottom: 0; }
   .home-page .sidebar.sticky { position: sticky; top: 1rem; }
 }
 @media (min-width:1024px) and (max-width:1320px) {
   .home-page .profile-study:lang(en) li { font-size: 12px; gap: 5px; }
 }
-@media (max-height:800px) {
+@media (max-height:800px), (max-width:1023px) {
   .home-page .sidebar.sticky { position: relative; top: auto; }
 }
 @media (max-width:1023px) {
@@ -386,7 +394,6 @@ body.home-page::before {
   .home-page .profile-topics ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 8px; }
 }
 @media (max-width:375px) {
-  .home-page .profile-name span { display: block; margin-top: 2px; }
   .home-page .profile-name { font-size: 19px; }
   .home-page .profile-study { padding-inline: 0; }
   .home-page .profile-study li { font-size: 12px; gap: 4px; }
@@ -429,62 +436,58 @@ body.home-page::before {
   box-shadow: var(--shadow-card);
 }
 .home-page .profile-research-card {
-  --card-inset: clamp(14px, 1.35vw, 18px);
+  --card-inset: clamp(14px, 1.25vw, 17px);
+  border-radius: 10px;
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 .home-page .profile-research-card:hover { transform: translateY(-2px); border-color: var(--tiffany); box-shadow: var(--shadow); }
 
-/* The artwork has a light upper margin in both themes. */
+/* Keep the category, illustration and copy on one left edge. */
 .home-page .profile-research-media {
-  container-type: inline-size;
   display: flex;
   flex-direction: column;
-  background: #f8f6f6;
-  border-bottom: 1px solid var(--line);
+  container-type: inline-size;
+  padding: var(--card-inset) var(--card-inset) 0;
+  gap: 12px;
+}
+.home-page .profile-research-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  gap: clamp(5px, 8cqi - 10px, 10px);
+  color: var(--accent);
+  font: 600 16px/1.35 var(--body-font);
+  font-size: clamp(14px, 6.8cqi, 16.5px);
+  text-wrap: balance;
+}
+.home-page .profile-research-label:lang(zh) { font-size: 17px; letter-spacing: .05em; }
+.home-page .profile-research-label::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--tiffany), var(--line-strong));
+}
+.home-page .profile-research-label span {
+  order: 2;
+  color: var(--ink-subtle);
+  font: italic 1em/1 var(--heading-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .03em;
 }
 .home-page .profile-research-visual {
-  margin-block: auto;
+  margin-top: auto;
   min-height: 0;
   max-height: none;
   height: auto;
   object-fit: contain;
   border: 0;
-}
-.home-page .profile-research-label {
-  --label-top: clamp(10px, 4.5cqi, 16px);
-  z-index: 1;
-  margin: 0 var(--card-inset);
-  padding-top: var(--label-top);
-  /* Only one line overlaps the empty space. Extra lines push the artwork down. */
-  margin-bottom: max(-13cqi, -1.4em - var(--label-top));
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #256873;
-  font: 600 11.5px/1.4 var(--body-font);
-  letter-spacing: .08em;
-}
-.home-page .profile-research-label span {
-  display: inline-flex;
-  align-items: center;
-  gap: inherit;
-  font-variant-numeric: tabular-nums;
-}
-.home-page .profile-research-label span::after {
-  content: "";
-  width: 18px;
-  height: 1px;
-  background: var(--sea);
-}
-.home-page .profile-research-label:lang(zh) { font-size: 13px; letter-spacing: .06em; }
-@container (max-width: 259px) {
-  .home-page .profile-research-label { margin-inline: 12px; gap: 5px; font-size: 10.5px; letter-spacing: .045em; }
-  .home-page .profile-research-label span::after { width: 12px; }
+  border-radius: 6px;
 }
 @media (min-width:561px) and (max-width:900px) {
-  .home-page .profile-research-card { grid-template-columns: clamp(216px, 33vw, 250px) minmax(0, 1fr); }
-  .home-page .profile-research-media { border-bottom: none; border-right: 1px solid var(--line); }
-  .home-page .profile-research-copy { align-self: center; }
+  .home-page .profile-research-card { grid-template-columns: clamp(220px, 34vw, 264px) minmax(0, 1fr); }
+  .home-page .profile-research-media { align-self: center; padding-bottom: var(--card-inset); }
+  .home-page .profile-research-card .profile-research-copy { align-self: center; padding-left: 2px; }
 }
 .home-page .profile-research-copy p, .home-page .section-lead { color: var(--ink-muted); }
 .home-page .profile-paper { border-left: 3px solid var(--tiffany); }
@@ -567,16 +570,21 @@ body.home-page::before {
   color: var(--ink-strong);
   font: 650 clamp(17px, 1.3vw, 19px)/1.45 var(--body-font);
 }
-.home-page .profile-research-copy { padding: 16px var(--card-inset) 18px; }
+.home-page .profile-research-copy { padding: 14px var(--card-inset) 18px; }
 .home-page .profile-research-copy h3 {
   margin: 0 0 8px;
-  font: 600 clamp(16px, 1.3vw, 17.5px)/1.35 var(--body-font);
+  font: 650 clamp(16px, 1.3vw, 17.5px)/1.35 var(--body-font);
   text-wrap: balance;
 }
 .home-page .profile-research-copy p { font-size: 15px; line-height: 1.6; text-wrap: pretty; }
 .home-page .profile-research-copy p:lang(zh) { line-height: 1.7; }
 @media (min-width:901px) {
   .home-page .profile-research-copy h3:lang(en) { max-inline-size: 12.5em; }
+  /* Align images, headlines and summaries when the preferred font is unavailable. */
+  @supports (grid-template-rows: subgrid) {
+    .home-page .profile-research-card { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; }
+    .home-page .profile-research-copy { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; }
+  }
 }
 @media (max-width:560px) {
   .home-page .profile-research-copy h3 { font-size: 17.5px; }

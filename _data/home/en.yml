@@ -35,21 +35,21 @@
     "intro": "Two recurring questions guide my work: what can be learned from imperfect measurements, and how can that information be turned into reliable algorithms?",
     "items": [
       {
-        "label": "01 / DYNAMICAL SYSTEMS",
+        "label": "01 / Dynamical Systems",
         "title": "Learning from quantized observations",
         "text": "Online estimation of system order and parameters from binary-valued, noisy measurements; recursive methods and consistency analysis.",
         "image": "/images/research/quantized-observations.png",
         "image_alt": "A continuous signal becomes a two-level square wave at a gold sampling point."
       },
       {
-        "label": "02 / INTELLIGENT PERCEPTION",
+        "label": "02 / Intelligent Perception",
         "title": "Seeing weak signals in complex scenes",
         "text": "Infrared small moving-target detection under low SNR and dynamic backgrounds, using motion priors and sparse–low-rank models.",
         "image": "/images/research/weak-target-perception.png",
         "image_alt": "A dotted path traces the motion of a faint gold point across three successive frames."
       },
       {
-        "label": "03 / MATHEMATICAL METHODS",
+        "label": "03 / Mathematical Methods",
         "title": "Connecting models and data",
         "text": "Structured statistical inference and optimization that combine prior knowledge with data-adaptive components for reliable intelligent systems.",
         "image": "/images/research/model-data-collaboration.png",
