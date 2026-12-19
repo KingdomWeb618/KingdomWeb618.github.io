@@ -428,11 +428,63 @@ body.home-page::before {
   border-radius: 7px;
   box-shadow: var(--shadow-card);
 }
-.home-page .profile-research-card { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.home-page .profile-research-card {
+  --card-inset: clamp(14px, 1.35vw, 18px);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
 .home-page .profile-research-card:hover { transform: translateY(-2px); border-color: var(--tiffany); box-shadow: var(--shadow); }
-.home-page .profile-research-visual { border-color: var(--line); background: #f8f6f6; }
+
+/* The artwork has a light upper margin in both themes. */
+.home-page .profile-research-media {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  background: #f8f6f6;
+  border-bottom: 1px solid var(--line);
+}
+.home-page .profile-research-visual {
+  margin-block: auto;
+  min-height: 0;
+  max-height: none;
+  height: auto;
+  object-fit: contain;
+  border: 0;
+}
+.home-page .profile-research-label {
+  --label-top: clamp(10px, 4.5cqi, 16px);
+  z-index: 1;
+  margin: 0 var(--card-inset);
+  padding-top: var(--label-top);
+  /* Only one line overlaps the empty space. Extra lines push the artwork down. */
+  margin-bottom: max(-13cqi, -1.4em - var(--label-top));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #256873;
+  font: 600 11.5px/1.4 var(--body-font);
+  letter-spacing: .08em;
+}
+.home-page .profile-research-label span {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.home-page .profile-research-label span::after {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--sea);
+}
+.home-page .profile-research-label:lang(zh) { font-size: 13px; letter-spacing: .06em; }
+@container (max-width: 259px) {
+  .home-page .profile-research-label { margin-inline: 12px; gap: 5px; font-size: 10.5px; letter-spacing: .045em; }
+  .home-page .profile-research-label span::after { width: 12px; }
+}
 @media (min-width:561px) and (max-width:900px) {
-  .home-page .profile-research-visual { object-fit: contain; }
+  .home-page .profile-research-card { grid-template-columns: clamp(216px, 33vw, 250px) minmax(0, 1fr); }
+  .home-page .profile-research-media { border-bottom: none; border-right: 1px solid var(--line); }
+  .home-page .profile-research-copy { align-self: center; }
 }
 .home-page .profile-research-copy p, .home-page .section-lead { color: var(--ink-muted); }
 .home-page .profile-paper { border-left: 3px solid var(--tiffany); }
@@ -515,7 +567,21 @@ body.home-page::before {
   color: var(--ink-strong);
   font: 650 clamp(17px, 1.3vw, 19px)/1.45 var(--body-font);
 }
-.home-page .profile-research-copy p, .home-page .profile-record-body p,
+.home-page .profile-research-copy { padding: 16px var(--card-inset) 18px; }
+.home-page .profile-research-copy h3 {
+  margin: 0 0 8px;
+  font: 600 clamp(16px, 1.3vw, 17.5px)/1.35 var(--body-font);
+  text-wrap: balance;
+}
+.home-page .profile-research-copy p { font-size: 15px; line-height: 1.6; text-wrap: pretty; }
+.home-page .profile-research-copy p:lang(zh) { line-height: 1.7; }
+@media (min-width:901px) {
+  .home-page .profile-research-copy h3:lang(en) { max-inline-size: 12.5em; }
+}
+@media (max-width:560px) {
+  .home-page .profile-research-copy h3 { font-size: 17.5px; }
+}
+.home-page .profile-record-body p,
 .home-page .profile-honors li, .home-page .profile-interests,
 .home-page p.profile-interests-text, .home-page .contact-card {
   font-size: clamp(15px, 1.1vw, 16px);

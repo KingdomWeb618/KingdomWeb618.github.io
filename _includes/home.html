@@ -17,11 +17,17 @@
   <div class="profile-research-grid">
   {% for item in t.research.items %}
     <article class="profile-research-card">
-      <img class="profile-research-visual" src="{{ item.image | relative_url }}" alt="{{ item.image_alt }}" loading="lazy" decoding="async" width="1536" height="1024">
+      {% assign category = item.label | split: ' / ' %}
+      <div class="profile-research-media">
+        <div class="profile-research-label">
+          {% if category.size > 1 %}<span>{{ category.first }}</span>{% endif %}
+          {{ category.last }}
+        </div>
+        <img class="profile-research-visual" src="{{ item.image | relative_url }}" alt="{{ item.image_alt }}" loading="lazy" decoding="async" width="1536" height="1024">
+      </div>
       <div class="profile-research-copy">
-      <p class="profile-eyebrow">{{ item.label }}</p>
-      <h3>{{ item.title }}</h3>
-      <p>{{ item.text }}</p>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
       </div>
     </article>
   {% endfor %}
