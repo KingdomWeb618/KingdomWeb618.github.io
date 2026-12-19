@@ -17,23 +17,14 @@
       "find_me": "个人链接",
       "email": "邮箱",
       "github": "GitHub",
-      "cv": "英文简历"
-    }
+      "cv": "英文简历",
+      "send_email": "发送邮件",
+      "address": "数学院地址",
+      "view_map": "查看地图"
+    },
+    "address": "北京市海淀区中关村东路55号"
   },
   "hero": {
-    "badges_label": "教育背景",
-    "badges": [
-      {
-        "kind": "amss",
-        "label": "研究生",
-        "value": "中科院数学院 · 2024 至今"
-      },
-      {
-        "kind": "whu",
-        "label": "本科",
-        "value": "武汉大学 · 2020–2024"
-      }
-    ],
     "tagline": "从不完美的观测中，提取可靠的信息。",
     "paragraphs": [
       "我是<a href=\"https://www.amss.ac.cn/\">中国科学院数学与系统科学研究院</a>运筹学与控制论专业博士研究生。2024 年开始硕博连读，2026 年进入博士阶段。",
@@ -85,7 +76,12 @@
         "logo": "/images/logos/amss.png",
         "logo_alt": "Academy of Mathematics and Systems Science, CAS",
         "logo_kind": "amss",
-        "logo_url": "https://www.amss.ac.cn/"
+        "logo_url": "https://www.amss.ac.cn/",
+        "summary": {
+          "label": "研究生",
+          "school": "中科院数学院",
+          "period": "2024–至今"
+        }
       },
       {
         "heading": "武汉大学 · 数学与统计学院",
@@ -95,15 +91,51 @@
         "logo": "/images/logos/whu.png",
         "logo_alt": "Wuhan University",
         "logo_kind": "whu",
-        "logo_url": "https://www.whu.edu.cn/"
+        "logo_url": "https://www.whu.edu.cn/",
+        "summary": {
+          "label": "本科",
+          "school": "武汉大学",
+          "period": "2020–2024"
+        }
       }
     ]
   },
   "skills": {
     "title": "方法与工具",
-    "items": [
-      "统计估计、系统辨识、随机过程、数值与凸优化、稀疏与低秩建模。",
-      "MATLAB、Python 科学计算与 LaTeX；具备 C/C++ 和 OpenCV 基础。"
+    "groups": [
+      {
+        "icon": "curve",
+        "title": "数学方法",
+        "items": [
+          {
+            "text": "统计估计、系统辨识与随机过程"
+          },
+          {
+            "text": "数值优化与凸优化"
+          },
+          {
+            "text": "稀疏与低秩建模"
+          }
+        ]
+      },
+      {
+        "icon": "code",
+        "title": "计算工具",
+        "items": [
+          {
+            "label": "科学计算",
+            "text": "MATLAB、Python"
+          },
+          {
+            "label": "文档排版",
+            "text": "LaTeX"
+          },
+          {
+            "label": "具备基础",
+            "text": "C/C++、OpenCV"
+          }
+        ]
+      }
     ]
   },
   "honors": {

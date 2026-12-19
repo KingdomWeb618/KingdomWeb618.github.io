@@ -1,10 +1,5 @@
 {% assign t = site.data.home[page.lang] %}
 <div class="about-hero">
-  <div class="degree-badges about-badges" aria-label="{{ t.hero.badges_label }}">
-  {% for badge in t.hero.badges %}
-    <span class="degree-badge degree-badge--{{ badge.kind }}"><span class="degree-badge__label">{{ badge.label }}</span><span class="degree-badge__value">{{ badge.value }}</span></span>
-  {% endfor %}
-  </div>
   <p class="about-tagline">{{ t.hero.tagline }}</p>
   {% for paragraph in t.hero.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
   <div class="about-contact">
@@ -59,7 +54,27 @@
 
 <section class="profile-section">
   <h2 class="about-section-title">{{ t.skills.title }}</h2>
-  <ul class="facts-list">{% for item in t.skills.items %}<li>{{ item }}</li>{% endfor %}</ul>
+  <div class="profile-skills">
+  {% for group in t.skills.groups %}
+    <div class="skill-group">
+      <h3>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+        {% if group.icon == 'curve' %}
+          <path d="M3 3v18h18M4 16c4 0 5-9 9-9 3 0 4 4 8 4"/><circle cx="13" cy="7" r="2"/>
+        {% else %}
+          <path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/>
+        {% endif %}
+        </svg>
+        {{ group.title }}
+      </h3>
+      <ul>
+      {% for item in group.items %}
+        <li><span>{{ item.text }}</span>{% if item.label %}<span class="skill-context">{{ item.label }}</span>{% endif %}</li>
+      {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+  </div>
 </section>
 
 <section class="profile-section">

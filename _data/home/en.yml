@@ -6,7 +6,10 @@
     "employer": "Academy of Mathematics and Systems Science, Chinese Academy of Sciences",
     "labels": {
       "find_me": "Profile links",
-      "email": "Email"
+      "email": "Email",
+      "send_email": "Send email",
+      "address": "AMSS address",
+      "view_map": "View map"
     },
     "interests_title": "Research Interests",
     "interests": [
@@ -15,22 +18,10 @@
       "Optimization",
       "Intelligent perception"
     ],
-    "bio": "Mathematics for reliable intelligent systems."
+    "bio": "Mathematics for reliable intelligent systems.",
+    "address": "55 Zhongguancun East Road, Haidian District, Beijing, China"
   },
   "hero": {
-    "badges_label": "Education",
-    "badges": [
-      {
-        "kind": "amss",
-        "label": "Graduate",
-        "value": "AMSS, CAS · 2024–Present"
-      },
-      {
-        "kind": "whu",
-        "label": "B.S.",
-        "value": "Wuhan University · 2020–2024"
-      }
-    ],
     "tagline": "Recovering reliable information from imperfect observations.",
     "paragraphs": [
       "I am a Ph.D. student in Operations Research and Cybernetics at the <a href=\"https://www.amss.ac.cn/\">Academy of Mathematics and Systems Science, Chinese Academy of Sciences</a>. I joined the integrated M.S.–Ph.D. program in 2024 and entered the doctoral stage in 2026.",
@@ -82,7 +73,12 @@
         "logo": "/images/logos/amss.png",
         "logo_alt": "Academy of Mathematics and Systems Science, CAS",
         "logo_kind": "amss",
-        "logo_url": "https://www.amss.ac.cn/"
+        "logo_url": "https://www.amss.ac.cn/",
+        "summary": {
+          "label": "Graduate",
+          "school": "AMSS, CAS",
+          "period": "2024–Present"
+        }
       },
       {
         "heading": "Wuhan University · School of Mathematics and Statistics",
@@ -92,15 +88,51 @@
         "logo": "/images/logos/whu.png",
         "logo_alt": "Wuhan University",
         "logo_kind": "whu",
-        "logo_url": "https://www.whu.edu.cn/"
+        "logo_url": "https://www.whu.edu.cn/",
+        "summary": {
+          "label": "B.S.",
+          "school": "Wuhan University",
+          "period": "2020–2024"
+        }
       }
     ]
   },
   "skills": {
     "title": "Methods & Tools",
-    "items": [
-      "Statistical estimation, system identification, stochastic processes, numerical and convex optimization, sparse and low-rank modeling.",
-      "MATLAB and Python for scientific computing; LaTeX; basic C/C++ and OpenCV."
+    "groups": [
+      {
+        "icon": "curve",
+        "title": "Mathematical methods",
+        "items": [
+          {
+            "text": "Statistical estimation, system identification and stochastic processes"
+          },
+          {
+            "text": "Numerical and convex optimization"
+          },
+          {
+            "text": "Sparse and low-rank modeling"
+          }
+        ]
+      },
+      {
+        "icon": "code",
+        "title": "Computing tools",
+        "items": [
+          {
+            "label": "Scientific computing",
+            "text": "MATLAB, Python"
+          },
+          {
+            "label": "Typesetting",
+            "text": "LaTeX"
+          },
+          {
+            "label": "Basic proficiency",
+            "text": "C/C++, OpenCV"
+          }
+        ]
+      }
     ]
   },
   "honors": {
