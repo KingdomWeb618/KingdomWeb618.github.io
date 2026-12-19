@@ -13,6 +13,7 @@ layout: compress
 
   <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
 
+    {% if page.body_class == 'home-page' %}{% include home/watermark.html %}{% endif %}
     {% include browser-upgrade.html %}
     {% include masthead.html %}
 

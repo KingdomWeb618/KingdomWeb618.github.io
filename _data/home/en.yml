@@ -31,7 +31,6 @@
   },
   "research": {
     "title": "Research",
-    "intro": "Two recurring questions guide my work: what can be learned from imperfect measurements, and how can that information be turned into reliable algorithms?",
     "items": [
       {
         "label": "01 / Dynamical Systems",

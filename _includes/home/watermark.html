@@ -1,0 +1,29 @@
+{% comment %}
+  Opening of the Shenlong copy of the Lanting Xu, attributed to Feng Chengsu.
+  Facsimile (public domain) https://commons.wikimedia.org/wiki/File:LantingXu.jpg
+  Museum catalogue https://www.dpm.org.cn/collection/handwriting/228279.html
+  The five viewports follow the manuscript's line breaks within the site's three columns.
+{% endcomment %}
+<svg class="shenlong-script" aria-hidden="true" focusable="false" viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <image id="shenlong-scroll" href="{{ '/images/background/lanting-shenlong.jpg' | relative_url }}" width="4513" height="1480"/>
+    <filter id="shenlong-ink" color-interpolation-filters="sRGB">
+      <!-- The red channel distinguishes dark ink from the paper and vermilion seals. -->
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 .42
+        0 0 0 0 .52
+        0 0 0 0 .63
+        -3.8 0 0 1.53 0"/>
+    </filter>
+  </defs>
+  <g filter="url(#shenlong-ink)">
+    <!-- 永和九年歲在癸丑 -->
+    <svg x="1373" y="78" width="141" height="865" viewBox="3908 24 141 883" overflow="hidden"><use href="#shenlong-scroll"/></svg>
+    <!-- 暮春之初會于會稽 -->
+    <svg x="1239" y="78" width="133" height="495" viewBox="3907 907 142 543" overflow="hidden"><use href="#shenlong-scroll"/></svg>
+    <svg x="1239" y="578" width="133" height="365" viewBox="3757 40 149 395" overflow="hidden"><use href="#shenlong-scroll"/></svg>
+    <!-- 山陰之蘭亭脩禊事也 -->
+    <svg x="1100" y="78" width="130" height="764" viewBox="3748 447 160 1004" overflow="hidden"><use href="#shenlong-scroll"/></svg>
+    <svg x="1120" y="843" width="89" height="100" viewBox="3622 38 115 102" overflow="hidden"><use href="#shenlong-scroll"/></svg>
+  </g>
+</svg>

@@ -38,7 +38,10 @@ body.home-page {
   --pill-mark: var(--accent);
   --badge-conference: var(--surface-soft);
   --badge-ink: var(--accent);
-  --intro: linear-gradient(118deg, var(--surface-raised) 50%, var(--surface-soft));
+  --panel: var(--surface-raised);
+  --panel-soft: var(--surface-soft);
+  --panel-tint: var(--glass);
+  --intro: linear-gradient(118deg, var(--panel) 50%, var(--panel-soft));
 
   position: relative;
   isolation: isolate;
@@ -70,9 +73,18 @@ body.home-page {
   --watermark: .12;
 }
 
+/* Let the artwork show through card fills without fading text or images. */
+@supports (background: color-mix(in srgb, white, transparent)) {
+  body.home-page {
+    --panel-opacity: 78%;
+    --panel: color-mix(in srgb, var(--surface-raised) var(--panel-opacity), transparent);
+    --panel-soft: color-mix(in srgb, var(--surface-soft) var(--panel-opacity), transparent);
+    --panel-tint: color-mix(in srgb, var(--glass) var(--panel-opacity), transparent);
+  }
+}
+
 /* The silver calligraphy stays behind the content in both themes. */
-body.home-page::before {
-  content: "";
+body.home-page::before, .home-page .shenlong-script {
   position: fixed;
   right: 14px;
   bottom: 12px;
@@ -80,9 +92,16 @@ body.home-page::before {
   aspect-ratio: 3 / 2;
   z-index: -1;
   pointer-events: none;
-  background: url('../../images/background/lanting-bright-silver-v2.png') right bottom / contain no-repeat;
   opacity: var(--watermark);
 }
+body.home-page::before {
+  content: "";
+  background: url('../../images/background/lanting-bright-silver-v2.png') right bottom / contain no-repeat;
+  -webkit-mask-image: linear-gradient(to right, black 69%, transparent 72%);
+  mask-image: linear-gradient(to right, black 69%, transparent 72%);
+}
+.home-page .shenlong-script { opacity: .2; }
+[data-theme="dark"] .home-page .shenlong-script { opacity: .27; }
 .home-page ::selection { background: var(--tiffany); color: var(--tiffany-ink); }
 .home-page a { color: var(--accent); text-underline-offset: .2em; }
 .home-page a:hover { color: var(--accent-hover); }
@@ -113,7 +132,7 @@ body.home-page::before {
 /* Identity, shortcuts and research interests */
 .home-page .profile-card {
   padding: 24px 18px 18px;
-  background: linear-gradient(176deg, var(--glass), var(--surface-raised) 45%);
+  background: linear-gradient(176deg, var(--panel-tint), var(--panel) 45%);
   border: 1px solid var(--line);
   border-radius: 9px;
   box-shadow: var(--shadow-card);
@@ -415,7 +434,44 @@ body.home-page::before {
   border-radius: 7px;
   box-shadow: inset 3px 0 var(--tiffany);
 }
-.home-page .page__footer { background: var(--surface-soft); border-top: 1px solid var(--line); color: var(--ink-muted); }
+/* Compact contact links and copyright, with room for the full click targets. */
+body.home-page { --footer-height: 32px; min-height: 100vh; padding-bottom: calc(var(--footer-height) + 20px); }
+.home-page #main > .archive { margin-bottom: 0; }
+.home-page .page__footer {
+  margin: 0;
+  background: var(--surface-soft);
+  border-top: 1px solid var(--line);
+  color: var(--ink-muted);
+}
+.home-page .page__footer footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto;
+  padding: 0 8px;
+  font: 400 13px/1.25 var(--body-font);
+}
+.home-page .page__footer footer::after, .home-page .page__footer-follow li + li::before { display: none; }
+.home-page .page__footer-copyright {
+  font: inherit;
+  border-right: 1px solid var(--line-strong);
+  padding-right: 14px;
+  white-space: nowrap;
+}
+.home-page .page__footer-follow { order: 1; }
+.home-page .page__footer-follow ul { display: flex; gap: 4px; }
+.home-page .page__footer-follow li { padding: 0; margin: 0; font: inherit; text-transform: none; }
+.home-page .page__footer-follow a {
+  display: block;
+  font-weight: 600;
+  line-height: var(--footer-height);
+  padding: 0 5px;
+}
+@media (max-width:360px) {
+  .home-page .page__footer footer { font-size: 12px; gap: 5px; }
+  .home-page .page__footer-copyright { padding-right: 9px; }
+}
 
 /* Research, publications and education */
 .home-page .page__title, .home-page h2.about-section-title {
@@ -425,7 +481,7 @@ body.home-page::before {
 .home-page .page__title { font-size: 2.15rem; font-weight: 500; letter-spacing: .08em; }
 .home-page h2.about-section-title::after { background: linear-gradient(90deg, var(--sea), var(--tiffany)); }
 .home-page .profile-research-card, .home-page .profile-paper, .home-page .profile-education-card {
-  background: var(--surface-raised);
+  background: var(--panel);
   border-color: var(--line);
   border-radius: 7px;
   box-shadow: var(--shadow-card);
@@ -484,12 +540,11 @@ body.home-page::before {
   .home-page .profile-research-media { align-self: center; padding-bottom: var(--card-inset); }
   .home-page .profile-research-card .profile-research-copy { align-self: center; padding-left: 2px; }
 }
-.home-page .profile-research-copy p, .home-page .section-lead { color: var(--ink-muted); }
+.home-page .profile-research-copy p { color: var(--ink-muted); }
 .home-page .profile-paper { border-left: 3px solid var(--tiffany); }
-.home-page .venue-badge--conference { border: 1px solid var(--line-strong); border-radius: 5px; }
 .home-page .profile-honors {
   padding: 8px 20px;
-  background: var(--surface-raised);
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 7px;
 }
@@ -497,7 +552,7 @@ body.home-page::before {
 .home-page .profile-honors li:last-child { border-bottom: 0; }
 
 @media (max-width:650px) {
-  body.home-page::before { right: 8px; bottom: 8px; width: min(88vw, calc(35vw + 21vh)); }
+  body.home-page::before, .home-page .shenlong-script { right: 8px; bottom: 8px; width: min(88vw, calc(35vw + 21vh)); }
   .home-page .page__title { font-size: 1.75rem; }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -505,7 +560,7 @@ body.home-page::before {
   .home-page .profile-research-card:hover { transform: none; }
 }
 @media print {
-  body.home-page::before { display: none; }
+  body.home-page::before, .home-page .shenlong-script { display: none; }
   .home-page .profile-card, .home-page .about-hero { box-shadow: none; }
 }
 
@@ -517,14 +572,51 @@ body.home-page::before {
   .home-page .brand, .home-page .profile-brand { width:142px; height:100px; min-height:100px; padding:10px; }
 }
 
-/* Paper downloads */
-.home-page a.profile-paper-download { display:inline-flex; align-items:center; gap:7px; margin-top:6px; padding:7px 12px; border:1px solid var(--line-strong); border-radius:5px; background:var(--surface-soft); color:var(--accent); font-size:.8rem; line-height:1.4; text-decoration:none; }
-.home-page a.profile-paper-download:hover { border-color:var(--accent); background:var(--glass); color:var(--accent-hover); text-decoration:none; }
-.home-page a.profile-paper-download:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-.home-page .profile-paper-download svg { display:block; flex-shrink:0; }
+/* Venue and PDF share the first row, even when a long venue wraps. */
+.home-page .profile-paper-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  container-type: inline-size;
+}
+.home-page .profile-paper-meta .venue-badge,
+.home-page a.profile-paper-download {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 5px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.home-page .profile-paper-meta .venue-badge {
+  font-weight: 600;
+  letter-spacing: normal;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.home-page a.profile-paper-download {
+  flex: none;
+  gap: 6px;
+  background: var(--surface-soft);
+  color: var(--accent);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.home-page a.profile-paper-download:hover { border-color: var(--accent); background: var(--glass); color: var(--accent-hover); text-decoration: none; }
+.home-page a.profile-paper-download:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.home-page .profile-paper-download svg { display: block; }
+@container (max-width: 390px) {
+  .home-page .profile-download-label { display: none; }
+  .home-page a.profile-paper-download { gap: 4px; padding-inline: 7px; }
+  .home-page .profile-paper-meta .venue-badge { padding-inline: 7px; }
+}
 
 /* Beyond Research: compact, wrapping hobby badges with matching ink icons. */
-.home-page .profile-interests { padding:20px 22px; border:1px solid var(--line); border-radius:7px; background:var(--surface-soft); }
+.home-page .profile-interests { padding:20px 22px; border:1px solid var(--line); border-radius:7px; background:var(--panel-soft); }
 .home-page .profile-hobby-row { display:flex; align-items:flex-start; flex-wrap:wrap; gap:10px 14px; }
 .home-page .profile-hobby-label { flex-shrink:0; padding:8px 0; font-size:.9rem; color:var(--ink-muted); }
 .home-page .profile-hobby-list { display:flex; flex:1 1 220px; flex-wrap:wrap; gap:10px; min-width:0; list-style:none; padding:0; margin:0; }
@@ -551,7 +643,7 @@ body.home-page::before {
   margin: 0 0 .65em;
   text-wrap: balance;
 }
-.home-page .resource-pill, .home-page a.profile-paper-download { font-size: 14px; }
+.home-page .resource-pill { font-size: 14px; }
 .home-page h2.about-section-title {
   font: 700 clamp(23px, 2vw, 27px)/1.35 var(--heading-font);
   letter-spacing: 0;
@@ -559,7 +651,6 @@ body.home-page::before {
   padding-top: .65em;
 }
 .home-page h2.about-section-title::after { height: 3px; width: 47px; }
-.home-page .section-lead { font-size: 16px; line-height: 1.72; }
 .home-page .profile-section h3, .home-page .profile-paper h3 {
   color: var(--ink-strong);
   font: 650 clamp(17px, 1.3vw, 19px)/1.45 var(--body-font);
@@ -594,15 +685,13 @@ body.home-page::before {
   font: 600 12px/1.5 var(--body-font) !important;
   letter-spacing: .075em;
 }
-.home-page .profile-research-copy p:last-child, .home-page .profile-education-card p:last-child,
+.home-page .profile-research-copy p:last-child, .home-page .profile-record-body p:last-child,
 .home-page .contact-card p:last-child, .home-page p.profile-interests-text { margin-bottom: 0; }
-.home-page .venue-badge { font-size: 13px; line-height: 1.45; }
 .home-page .profile-honors li span:last-child { font-size: 14px; }
 .home-page .profile-hobby-label, .home-page .profile-hobby-list li { font-size: 15px; }
 @media (max-width:560px) {
   .home-page #main { margin-top: 1.1rem; }
   .home-page .greedy-nav { font-size: 14px; }
-  .home-page .section-lead { font-size: 15px; }
 }
 
 /* Methods and tools share a frame and row rhythm. */
@@ -610,7 +699,7 @@ body.home-page::before {
   display: grid;
   grid-template-columns: 1fr 1fr;
   padding: 20px 0;
-  background: var(--surface-raised);
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 7px;
   box-shadow: var(--shadow-card);
