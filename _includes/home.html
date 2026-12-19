@@ -2,13 +2,6 @@
 <div class="about-hero">
   <p class="about-tagline">{{ t.hero.tagline }}</p>
   {% for paragraph in t.hero.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
-  <div class="about-contact">
-    <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
-    <div class="resource-links">
-      <a class="resource-pill" href="mailto:{{ site.author.email }}">{{ t.hero.contact_label }}</a>
-      <a class="resource-pill" href="https://github.com/{{ site.author.github }}">GitHub</a>
-    </div>
-  </div>
 </div>
 
 <section id="research" class="profile-section">

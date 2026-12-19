@@ -410,11 +410,6 @@ body.home-page::before {
 .home-page .about-tagline, .home-page strong { color: var(--ink-strong); }
 .home-page .archive a:not(.resource-pill):not(.profile-paper-download) { text-decoration-color: var(--sea); }
 .home-page .archive a:hover { text-decoration-color: currentColor; }
-.home-page .about-contact .resource-pill[href^="mailto:"] { background: var(--tiffany); border-color: var(--tiffany); color: var(--tiffany-ink); }
-.home-page .about-contact .resource-pill[href^="mailto:"]:hover {
-  background: var(--tiffany-hover);
-  border-color: var(--sea);
-}
 .home-page .contact-card {
   background: var(--intro);
   border-radius: 7px;
@@ -550,13 +545,12 @@ body.home-page::before {
 .home-page .about-hero { margin-top: 0; padding: clamp(18px, 2vw, 28px); }
 .home-page .archive p { margin-bottom: .78em; }
 .home-page .about-hero p { line-height: 1.78; }
+.home-page .about-hero p:last-child { margin-bottom: 0; }
 .home-page .about-hero .about-tagline {
   font: 700 clamp(21px, 1.8vw, 26px)/1.4 var(--heading-font);
   margin: 0 0 .65em;
   text-wrap: balance;
 }
-.home-page .about-contact { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; font-size: 15px; }
-.home-page .about-contact .resource-links { display: flex; width: auto; margin: 0; }
 .home-page .resource-pill, .home-page a.profile-paper-download { font-size: 14px; }
 .home-page h2.about-section-title {
   font: 700 clamp(23px, 2vw, 27px)/1.35 var(--heading-font);
@@ -609,7 +603,6 @@ body.home-page::before {
   .home-page #main { margin-top: 1.1rem; }
   .home-page .greedy-nav { font-size: 14px; }
   .home-page .section-lead { font-size: 15px; }
-  .home-page .about-contact .resource-links { gap: 8px; }
 }
 
 /* Methods and tools share a frame and row rhythm. */
