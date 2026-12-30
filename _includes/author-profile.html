@@ -13,12 +13,10 @@
 <div itemscope itemtype="http://schema.org/Person">
 
   <div class="author__avatar">
-    {% if author.avatar == "profile-600.webp" %}
-      <img src="{{ '/images/profile-400.webp' | relative_url }}" srcset="{{ '/images/profile-400.webp' | relative_url }} 400w, {{ '/images/profile-600.webp' | relative_url }} 600w" sizes="300px" class="author__avatar" alt="{{ author.name }}" width="600" height="600" loading="eager" fetchpriority="high" decoding="async">
-    {% elsif author.avatar contains "://" %}
-    	<img src="{{ author.avatar }}" alt="{{ author.name }}">
+    {% if author.avatar contains "://" %}
+      <img src="{{ author.avatar }}" alt="{{ author.name }}">
     {% else %}
-    <img src="{{ author.avatar | prepend: "/images/" | relative_url }}" class="author__avatar" alt="{{ author.name }}" loading="eager" fetchpriority="high" decoding="async">
+      <img src="{{ author.avatar | prepend: "/images/" | relative_url }}" class="author__avatar" alt="{{ author.name }}" loading="eager" fetchpriority="high" decoding="async">
     {% endif %}
   </div>
 
@@ -38,12 +36,7 @@
       {% endif %}
       {% if author.email %}
         <li><a href="mailto:{{ author.email }}"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i> {{ profile.labels.email | default: site.data.ui-text[site.locale].email_label | default: "Email" }}</a></li>
-        <!-- <li><a href="mailto:{{ author.email }}"><i class="fas fa-fw fa-envelope" aria-hidden="true" style="color:rgb(228, 185, 105)"></i> Email&zwnj; </a></li> -->
       {% endif %}
-      <!-- {% if author.uri %}
-        <li><a href="{{ author.uri }}"><i class="fas fa-fw fa-link" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].website_label | default: "Website" }}</a></li>
-        <li><a href="{{ author.uri }}"><i class="fas fa-fw fa-link" aria-hidden="true" style="color:rgb(228, 109, 218)"></i> zhiningliu.com &zwnj; </a></li>
-      {% endif %} -->
       {% if author.googlescholar %}
         <li><a href="{{ author.googlescholar }}"><i class="fas fa-fw fa-graduation-cap" style="color:rgb(148, 195, 240)"></i> {{ profile.labels.googlescholar | default: "GoogleScholar" }} &zwnj; </a></li>
       {% endif %}
@@ -70,9 +63,6 @@
             style="color:rgb(197, 233, 181)"></i>
           {{ profile.labels.cv | default: "CV/Résumé" }} &zwnj; </a></li>
       {% endif %}
-
-      <!-- <img src="/images/zhihu.svg" width="29em"> -->
-
 
       {% if author.keybase %}
         <li><a href="https://keybase.io/{{ author.keybase }}"><i class="fas fa-fw fa-key" aria-hidden="true"></i> Keybase</a></li>

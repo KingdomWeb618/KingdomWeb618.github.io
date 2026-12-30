@@ -30,8 +30,8 @@ body.home-page {
   --about-soft: var(--surface-soft);
   --about-accent: var(--accent);
   --about-shadow: var(--shadow);
-  --hku-green: var(--accent);
-  --hku-green-soft: var(--sea);
+  --theme-green: var(--accent);
+  --theme-green-soft: var(--sea);
   --pill-ink: var(--accent);
   --pill-hover: var(--glass);
   --pill-hover-border: var(--sea);

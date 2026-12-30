@@ -58,7 +58,7 @@
     padding: 0.42em 0 0.34em;
     border-top: 1px solid var(--line-hairline);
     border-bottom: none;
-    color: var(--hku-green);
+    color: var(--theme-green);
     font-size: 1.62em;
     font-weight: 700;
     letter-spacing: 0.4px;
@@ -73,7 +73,7 @@
     width: 62px;
     height: 4px;
     border-radius: 4px;
-    background: linear-gradient(90deg, var(--hku-green), var(--hku-green-soft));
+    background: linear-gradient(90deg, var(--theme-green), var(--theme-green-soft));
   }
 
   h2.about-section-title a {
@@ -84,7 +84,7 @@
   }
 
   h2.about-section-title a:hover {
-    color: var(--hku-green-soft);
+    color: var(--theme-green-soft);
   }
 
   h3.about-subsection-title {
@@ -95,7 +95,7 @@
     font-weight: 700;
     line-height: 1.4;
     border-left: 4px solid;
-    border-image: linear-gradient(180deg, var(--hku-green), var(--hku-green-soft)) 1;
+    border-image: linear-gradient(180deg, var(--theme-green), var(--theme-green-soft)) 1;
   }
 
   @media (max-width: 768px) {
@@ -132,7 +132,7 @@
     height: 0.55rem;
     border: 2px solid var(--surface);
     border-radius: 50%;
-    background: var(--hku-green);
+    background: var(--theme-green);
     box-shadow: 0 0 0 3px rgba(0, 111, 98, 0.15);
   }
 
@@ -143,7 +143,7 @@
   }
 
   .news-tag {
-    color: var(--hku-green);
+    color: var(--theme-green);
     font-weight: 700;
   }
 
@@ -155,7 +155,7 @@
   .news-more summary {
     width: fit-content;
     cursor: pointer;
-    color: var(--hku-green);
+    color: var(--theme-green);
     font-weight: 700;
   }
 
@@ -693,11 +693,6 @@
     color: #ffffff;
   }
 
-  .degree-badge--hku .degree-badge__label {
-    background: #e05430;
-    color: #ffffff;
-  }
-
   @media (max-width: 768px) {
     .research-intro {
       font-size: 1rem;
@@ -937,7 +932,7 @@
       height: auto !important;
       display: block !important;
     }
-    /* SDPose 四宫格容器（排除按钮容器 .resource-links） */
+    /* 四宫格容器（排除按钮容器 .resource-links） */
     .publication-table td > div:not(.resource-links) {
       width: 100% !important;
       max-width: 100% !important;

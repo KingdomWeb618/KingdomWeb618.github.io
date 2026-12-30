@@ -24,9 +24,8 @@
 
 Settings → Pages：Source 为 Deploy from a branch，Branch 为 main，Folder 为 / (root)。Custom domain 留空。
 本项目使用 Jekyll，不要添加 .nojekyll，也不要只上传预览 index.html。
+本地生成的 `_site/` 和 `_site_dev/` 目录无需提交。
 
 ## 来源与许可
 
-Built with Jekyll and AcademicPages / Minimal Mistakes.
-Template source: https://github.com/T-S-Liang/t-s-liang.github.io
-Retain the repository's original LICENSE and third-party license notices.
+主页基于 [Jekyll](https://jekyllrb.com/)、[Academic Pages](https://github.com/academicpages/academicpages.github.io) 和 [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes) 构建。请保留原有 [MIT 许可](LICENSE) 和第三方组件的版权声明。

@@ -1,5 +1,5 @@
-# Local preview build (jekyll build --config _config.yml,_config.dev.yml -d _site_dev).
-# Kept out of the repo so the committed _site/ always matches the production config.
+# Local and GitHub Pages builds generate these directories.
+_site/
 _site_dev/
 .DS_Store
 

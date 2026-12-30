@@ -105,6 +105,8 @@ exclude:
   - _posts
   - _drafts
   - talkmap
+  - talkmap.py
+  - talkmap.ipynb
   - markdown_generator
   - "*.sublime-project"
   - "*.sublime-workspace"

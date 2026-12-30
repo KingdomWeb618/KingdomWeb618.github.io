@@ -22,8 +22,8 @@
 
   --accent: #2f74a0;
   --accent-hover: #1f5679;
-  --hku-green: #006f62;
-  --hku-green-soft: #3d9c8c;
+  --theme-green: #006f62;
+  --theme-green-soft: #3d9c8c;
 
   --badge-ink: #ffffff;
   --badge-default: #568d70;
@@ -63,8 +63,8 @@
 
   --accent: #6fb4dd;
   --accent-hover: #9bcdea;
-  --hku-green: #5cc7b6;
-  --hku-green-soft: #37a394;
+  --theme-green: #5cc7b6;
+  --theme-green-soft: #37a394;
 
   --badge-ink: #0f1418;
   --badge-default: #92c6a8;
@@ -339,7 +339,7 @@ body {
 .nav-toggle:hover {
   background: var(--surface-soft);
   border-color: var(--pill-hover-border);
-  color: var(--hku-green);
+  color: var(--theme-green);
 }
 
 a.nav-toggle,
